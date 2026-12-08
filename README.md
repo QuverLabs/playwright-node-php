@@ -11,14 +11,14 @@ Microsoft.
 
 ## Included software
 
-Versions pinned in the source, updated on 2026-11-24:
+Versions pinned in the source, updated on 2026-12-08:
 
 | Component | Pinned version |
 | --- | --- |
-| Playwright | 1.65.1 |
-| Node.js | 26.13.1 (LTS) |
+| Playwright | 1.65.2 |
+| Node.js | 26.14.0 (LTS) |
 | PHP CLI | 8.6.0 |
-| Composer | 2.11.2 |
+| Composer | 2.11.3 |
 | Operating system | Debian 13 (Trixie) |
 | Platforms | `linux/amd64`, `linux/arm64` |
 
@@ -28,17 +28,17 @@ to each [GitHub Release](https://github.com/QuverLabs/playwright-node-php/releas
 
 ## Quick start
 
-Pull a published image (the source versions above will be available after the next release):
+Pull the image from GitHub Container Registry:
 
 ```sh
-docker pull ghcr.io/quverlabs/playwright-node-php:v1.65.0
+docker pull ghcr.io/quverlabs/playwright-node-php:v1.65.2
 ```
 
 In your project, install the matching Playwright version and commit
 your lockfile:
 
 ```sh
-npm install --save-dev --save-exact @playwright/test@1.65.0
+npm install --save-dev --save-exact @playwright/test@1.65.2
 ```
 
 Run your project's tests from its root directory:
@@ -48,7 +48,7 @@ docker run --rm --init --ipc=host \
   --volume "$PWD:/work" \
   --volume /work/node_modules \
   --workdir /work \
-  ghcr.io/quverlabs/playwright-node-php:v1.65.0 \
+  ghcr.io/quverlabs/playwright-node-php:v1.65.2 \
   sh -c 'npm ci && npx --no-install playwright test'
 ```
 
@@ -90,8 +90,8 @@ other engines may need additional networking configuration. Inside the container
 
 | Tag | Meaning |
 | --- | --- |
-| `v1.65.1` | First image release for Playwright 1.65.1 |
-| `v1.65.1-r2`, `v1.65.1-r3` | Subsequent releases with the same Playwright version |
+| `v1.65.2` | First image release for Playwright 1.65.2 |
+| `v1.65.2-r2`, `v1.65.2-r3` | Subsequent releases with the same Playwright version |
 
 The first image for a Playwright version has no revision suffix; later images
 for that same version use `-r2`, `-r3`, and so on. When Playwright is upgraded,
