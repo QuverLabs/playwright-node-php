@@ -1,4 +1,4 @@
-FROM ghcr.io/quverlabs/playwright-node-php:v1.65.2
+FROM ghcr.io/quverlabs/playwright-node-php:v1.66.0
 WORKDIR /work
 COPY package.json package-lock.json ./
 RUN npm ci
