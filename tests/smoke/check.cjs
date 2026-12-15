@@ -8,11 +8,13 @@ const playwright = imageRequire('playwright-core');
 const version = imageRequire('playwright-core/package.json').version;
 
 async function main() {
+  const npm = execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim();
   const php = execFileSync('php', ['-r', 'echo PHP_VERSION;'], { encoding: 'utf8' }).trim();
   const composer = execFileSync('composer', ['--version', '--no-ansi'], { encoding: 'utf8' }).match(/Composer version (\d+\.\d+\.\d+)/)?.[1];
   const dockerfile = readFileSync('/expected-Dockerfile', 'utf8');
   const expectedPackage = JSON.parse(readFileSync('/expected-package.json', 'utf8'));
   assert.equal(process.versions.node, dockerfile.match(/^FROM node:([\d.]+)-/m)?.[1], 'Node version must match its base-image tag');
+  assert.equal(npm, dockerfile.match(/^RUN npm install --global .* npm@([\d.]+)$/m)?.[1], 'npm version must match its source pin');
   assert.equal(php, dockerfile.match(/^FROM php:([\d.]+)-/m)?.[1], 'PHP version must match its base-image tag');
   assert.equal(composer, dockerfile.match(/getcomposer\.org\/download\/([\d.]+)\/composer\.phar/)?.[1], 'Composer version must match its source pin');
   assert.equal(version, expectedPackage.dependencies['playwright-core'], 'Playwright version must match the source pin');
@@ -48,7 +50,7 @@ async function main() {
     assert.ok(architecture, `Unsupported architecture: ${process.arch}`);
     console.log(JSON.stringify({
       architecture, playwright: version, node: process.versions.node,
-      npm: execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim(), php, composer, os, browsers,
+      npm, php, composer, os, browsers,
       phpExtensions: JSON.parse(execFileSync('php', ['-r', 'echo json_encode(get_loaded_extensions());'], { encoding: 'utf8' })).sort(),
     }, null, 2));
   } finally { server.kill('SIGTERM'); }
